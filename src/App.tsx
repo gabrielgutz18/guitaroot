@@ -7,6 +7,7 @@ import { ChordLibraryPage } from '@/pages/chord-library'
 import { ChordsPage } from '@/pages/chords'
 import { FingerExercisesPage } from '@/pages/finger-exercises'
 import { HomePage } from '@/pages/home'
+import { PedalPage } from '@/pages/pedal'
 import { PlayAlongPage } from '@/pages/play-along'
 import { ReadingPage } from '@/pages/reading'
 import { RoutinePage } from '@/pages/routine'
@@ -36,6 +37,7 @@ function App() {
         {page === 'finger-exercises' && <FingerExercisesPage />}
         {page === 'tuner' && <TunerPage />}
         {page === 'songs' && <SongsPage />}
+        {page === 'pedal' && <PedalPage />}
         {page === 'lesson-reading' && <ReadingPage onSelect={setPage} />}
       </Layout>
     </TooltipProvider>

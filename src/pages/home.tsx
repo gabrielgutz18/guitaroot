@@ -1,10 +1,13 @@
-import { BookOpen, Guitar, Hand, ListMusic, Mic, Music, Play, Timer, Zap } from "lucide-react"
+import { BookOpen, Guitar, Hand, ListMusic, Mic, Music, Play, SlidersHorizontal, Timer, Zap } from "lucide-react"
 import { PracticeCalendar } from "@/components/practice-calendar"
+import { SyncCard } from "@/components/sync-card"
 import type { Page } from "@/lib/pages"
 import { dateKey, loadStats, streak } from "@/lib/stats"
+import { useSyncStatus } from "@/lib/sync"
 
 const CHOICES = [
   { page: "songs", icon: ListMusic, title: "Songs", text: "Lead, rhythm and acoustic" },
+  { page: "pedal", icon: SlidersHorizontal, title: "Pedal tones", text: "Cube Baby knob settings" },
   { page: "tuner", icon: Mic, title: "Tuner", text: "Tune with your microphone" },
   { page: "finger-exercises", icon: Hand, title: "Finger exercises", text: "Build strength and control" },
   { page: "routine", icon: Timer, title: "Daily routine", text: "23 guided minutes" },
@@ -22,6 +25,8 @@ function greeting(hour: number) {
 }
 
 export function HomePage({ onSelect }: { onSelect: (page: Page) => void }) {
+  // also redraws the page when a sync brings in new numbers
+  const syncStatus = useSyncStatus()
   const { seconds, best, days } = loadStats()
   const scores = Object.entries(best).sort((a, b) => b[1] - a[1])
   const now = new Date()
@@ -81,6 +86,8 @@ export function HomePage({ onSelect }: { onSelect: (page: Page) => void }) {
           </ul>
         </section>
       )}
+
+      {import.meta.env.MODE !== "desktop" && <SyncCard status={syncStatus} />}
     </div>
   )
 }

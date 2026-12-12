@@ -12,6 +12,7 @@ export type Page =
   | "finger-exercises"
   | "tuner"
   | "songs"
+  | "pedal"
   | "lesson-reading"
   | "techniques"
   | `techniques-${TechniqueId}`

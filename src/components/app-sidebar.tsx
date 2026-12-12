@@ -14,7 +14,7 @@ import {
   SidebarMenuSubItem,
   useSidebar,
 } from "@/components/ui/sidebar"
-import { BookOpen, ChevronRight, Guitar, Hand, Home, ListMusic, Mic, Music, Play, Zap, type LucideIcon } from "lucide-react"
+import { BookOpen, ChevronRight, Guitar, Hand, Home, ListMusic, Mic, Music, Play, SlidersHorizontal, Zap, type LucideIcon } from "lucide-react"
 import type { Page } from "@/lib/pages"
 
 type Item = {
@@ -27,6 +27,7 @@ type Item = {
 const items: Item[] = [
   { title: "Home", icon: Home, page: "home" },
   { title: "Tuner", icon: Mic, page: "tuner" },
+  { title: "Pedal Tones", icon: SlidersHorizontal, page: "pedal" },
   {
     title: "Chords",
     icon: Guitar,
